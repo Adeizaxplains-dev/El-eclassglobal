@@ -20,13 +20,13 @@ export function ProductCard({ product }) {
   const image = product.images?.[0]?.url;
 
   return (
-    <Link to={`/product/${product.slug}`} className="group block">
-      <div className="relative aspect-[3/4] w-full overflow-hidden rounded-xl bg-charcoal/5">
+    <Link to={`/product/${product.slug}`} className="group block overflow-hidden rounded-xl border border-black/5 bg-white shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-lg focus-visible:outline-none">
+      <div className="relative aspect-[4/3] w-full overflow-hidden bg-[#f5f5f5] sm:aspect-[4/3]">
         {image ? (
           <img
             src={image}
             alt={product.name}
-            className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+            className="h-full w-full object-contain p-3 transition-transform duration-500 group-hover:scale-[1.04] sm:p-4"
             loading="lazy"
           />
         ) : (
@@ -36,24 +36,22 @@ export function ProductCard({ product }) {
         )}
 
         <div className="absolute left-3 top-3 flex flex-col gap-1.5">
-          {onSale && <Badge variant="sale">Sale</Badge>}
-          {product.isNewArrival && <Badge variant="gold">New</Badge>}
+          {onSale && <Badge variant="sale" className="!bg-[#e0002b] !text-white shadow-sm">Sale</Badge>}
+          {product.isNewArrival && <Badge variant="gold" className="!bg-[#e0002b] !text-white shadow-sm">New</Badge>}
           {!inStock && <Badge variant="neutral">Sold out</Badge>}
         </div>
       </div>
 
-      <div className="mt-3">
-        <p className="truncate text-sm font-medium text-charcoal">
+      <div className="min-h-[88px] overflow-hidden bg-[#790019] px-3 py-3 text-white transition-colors duration-300 group-hover:bg-[#a90027] sm:min-h-[96px] sm:px-4">
+        <p className="truncate h-5 text-xs font-semibold leading-5 text-white sm:text-sm">
           {product.name}
         </p>
-
-        <div className="mt-1 flex items-center gap-2">
-          <span className="text-sm font-semibold text-emerald">
+        <div className="mt-1 flex flex-wrap items-center gap-2">
+          <span className="text-sm font-bold text-white sm:text-base">
             {formatCurrency(effectivePrice)}
           </span>
-
           {onSale && (
-            <span className="text-xs text-muted line-through">
+            <span className="text-xs text-white/75 line-through">
               {formatCurrency(product.basePrice)}
             </span>
           )}
